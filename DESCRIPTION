@@ -1,7 +1,7 @@
 Package: smoothemplik
 Type: Package
 Title: Smoothed Empirical Likelihood
-Version: 0.0.17
+Version: 0.0.18
 Authors@R: person(given=c("Andreï", "Victorovitch"), family="Kostyrka",
         role=c("aut", "cre"), email="andrei.kostyrka@gmail.com")
 Maintainer: Andreï Victorovitch Kostyrka <andrei.kostyrka@gmail.com>
@@ -21,13 +21,13 @@ Depends: R (>= 3.0.0)
 Imports: parallel, Rcpp, RcppParallel, Rdpack, Matrix, data.table
 Suggests: knitr, rmarkdown, testthat (>= 3.0.0), xml2
 RdMacros: Rdpack
-RoxygenNote: 7.3.2
 NeedsCompilation: yes
-LinkingTo: Rcpp, RcppArmadillo, RcppParallel, testthat
+LinkingTo: Rcpp, RcppArmadillo, RcppParallel
 SystemRequirements: GNU make
 VignetteBuilder: knitr
 Config/testthat/edition: 3
-Packaged: 2025-10-28 17:34:27 UTC; avk
+Config/roxygen2/version: 8.0.0
+Packaged: 2026-09-20 05:33:37 UTC; fifis
 Author: Andreï Victorovitch Kostyrka [aut, cre]
 Repository: CRAN
-Date/Publication: 2025-10-29 08:40:02 UTC
+Date/Publication: 2026-09-20 18:30:17 UTC
