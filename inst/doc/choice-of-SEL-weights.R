@@ -21,8 +21,8 @@ ct <- c(10, 4:1)
 grid.full <- c(seq(-3.5, 5.5, length.out = 201))
 grid.keep <- grid.full <= -2.5 | grid.full >= 3.5
 selr0 <- sapply(grid.full, function(m) -2*EL0(x, m, ct)$logelr)
-selr1 <- -2*ExEL1(x, mu = grid.full, ct = ct, exel.control = list(xlim = c(-2.5, 3.5)))
-selr2 <- -2*ExEL2(x, mu = grid.full, ct = ct, exel.control = list(xlim = c(-2.5, 3.5)))
+selr1 <- -2*ExGEL1(x, mu = grid.full, ct = ct, exgel.control = list(xlim = c(-2.5, 3.5)))
+selr2 <- -2*ExGEL2(x, mu = grid.full, ct = ct, exgel.control = list(xlim = c(-2.5, 3.5)))
 plot(grid.full, selr0, ylim = c(0, 120), xlim = c(-3.5, 4.5), bty = "n",
      main = "-2 * weighted log-EL", ylab = "", type = "l")
 points(grid.full[grid.keep], selr1[grid.keep], col = 4, pch = 0, cex = 0.75)
@@ -98,10 +98,10 @@ wP <- wP / rowSums(wP)
 wNN <- wNN / rowSums(wNN)
 wA <- wA / rowSums(wA)
 
-g1 <- function(theta) smoothEmplik(rho = g, theta = theta, data = NULL, sel.weights = wF, minus = TRUE, type = "EuL")
-g2 <- function(theta) smoothEmplik(rho = g, theta = theta, data = NULL, sel.weights = wP, minus = TRUE, type = "EuL")
-g3 <- function(theta) smoothEmplik(rho = g, theta = theta, data = NULL, sel.weights = wNN, minus = TRUE, type = "EuL")
-g4 <- function(theta) smoothEmplik(rho = g, theta = theta, data = NULL, sel.weights = wA, minus = TRUE, type = "EuL")
+g1 <- function(theta) SGEL(rho = g, theta = theta, data = NULL, sel.weights = wF, minus = TRUE, type = "EuL")
+g2 <- function(theta) SGEL(rho = g, theta = theta, data = NULL, sel.weights = wP, minus = TRUE, type = "EuL")
+g3 <- function(theta) SGEL(rho = g, theta = theta, data = NULL, sel.weights = wNN, minus = TRUE, type = "EuL")
+g4 <- function(theta) SGEL(rho = g, theta = theta, data = NULL, sel.weights = wA, minus = TRUE, type = "EuL")
   
 th1  <- optim(mod1$coefficients, g1, method = "BFGS", control = list(ndeps = rep(1e-5, 2), reltol = 1e-5))
 th2  <- optim(mod1$coefficients, g2, method = "BFGS", control = list(ndeps = rep(1e-5, 2), reltol = 1e-5))
@@ -152,11 +152,11 @@ wF <- wF / rowSums(wF)
 wP <- wP / rowSums(wP)
 wA <- wA / rowSums(wA)
 
-g1 <- function(theta) smoothEmplik(rho = g, theta = theta, data = NULL, sel.weights = wF,
+g1 <- function(theta) SGEL(rho = g, theta = theta, data = NULL, sel.weights = wF,
                                    minus = TRUE, type = "EuL")
-g2 <- function(theta) smoothEmplik(rho = g, theta = theta, data = NULL, sel.weights = wP,
+g2 <- function(theta) SGEL(rho = g, theta = theta, data = NULL, sel.weights = wP,
                                    minus = TRUE, type = "EuL")
-g4 <- function(theta) smoothEmplik(rho = g, theta = theta, data = NULL, sel.weights = wA,
+g4 <- function(theta) SGEL(rho = g, theta = theta, data = NULL, sel.weights = wA,
                                    minus = TRUE, type = "EuL")
 
 ## -----------------------------------------------------------------------------

@@ -4,26 +4,32 @@
 \alias{bartlettFactor}
 \title{Bartlett correction factor for empirical likelihood with estimating equations}
 \usage{
-bartlettFactor(x, centre = TRUE, bias.adj = TRUE)
+bartlettFactor(x, weights = NULL, centre = TRUE, bias.adj = TRUE)
 }
 \arguments{
 \item{x}{Numeric vector or matrix of estimating functions. If a matrix,
 rows are observations and columns are the components of \eqn{g}.}
 
-\item{centre}{Logical. If `TRUE` (default), centre each column of `x` by its
+\item{weights}{Non-negative observation frequency counts. Very useful in the context
+of CPU-saving observation multiplicities. Integer counts
+are equivalent to replicating the corresponding observations before
+computing the Bartlett correction factor. The implied sample size is
+\code{sum(weights)}.}
+
+\item{centre}{Logical. If \code{TRUE} (default), centre each column of \code{x} by its
 sample mean before computing the correction (this corresponds to plugging in
 a consistent \eqn{\hat\theta} so that
 \eqn{n^{-1}\sum g_i(\hat\theta)\approx 0}{1/n sum_i g_i(^theta) ~ 0}).}
 
-\item{bias.adj}{Logical. If `TRUE` (default), use the bias-reduced
+\item{bias.adj}{Logical. If \code{TRUE} (default), use the bias-reduced
 moment estimators. When \eqn{n \le 4}, the adjustment is disabled automatically.}
 }
 \value{
 Numeric scalar: the estimated Bartlett correction factor \eqn{b}.
-  For multivariate inputs, the value has an attribute \code{"components"} equal to
-  \code{c(b1, b2)} where \code{b = b_1 - b_2}. If \code{bias.adj = TRUE}, attributes
-  \code{"unadjusted"} and \code{"unadjusted.components"} store the corresponding
-  unadjusted estimates.
+For multivariate inputs, the value has an attribute \code{"components"} equal to
+\code{c(b1, b2)} where \code{b = b_1 - b_2}. If \code{bias.adj = TRUE}, attributes
+\code{"unadjusted"} and \code{"unadjusted.components"} store the corresponding
+unadjusted estimates.
 }
 \description{
 Compute the Bartlett correction factor \eqn{b} for empirical likelihood based on
@@ -47,14 +53,26 @@ b = \frac{1}{q}\Bigl\{
 \Bigr\},
 }
 where \eqn{q} is the dimension of \eqn{g}. The first double sum is over all
-pairs \code{(r, s)}, and the triple sum is over all triples \code{(r, s, t)}.
+pairs \verb{(r, s)}, and the triple sum is over all triples \verb{(r, s, t)}.
 
 For adjusted-EL applications, the implementation also uses the equivalent
 decomposition \code{b = b_1 - b_2}.
 
 When \code{bias.adj = TRUE}, all moments are replaced by the
 bias-reduced estimators given in Eq. (10) and the table beneath it in
-\insertCite{liu2010adjusted}{smoothemplik}.
+\insertCite{liu2010adjusted}{smoothemplik}. A negative bias-adjusted \code{b_2} (in one
+dimension, the term with the squared third moment), which estimates a non-negative quantity
+equal to zero for symmetric distributions, is set to zero, and the attribute
+\code{"b2.truncated"} is \code{TRUE}. If the bias-adjusted factor (one dimension) or
+\code{b_1} (several dimensions) is below its minimum 1/2 or is not finite, the unadjusted
+estimates are used instead.
+
+With \code{bias.adj = FALSE}, non-integer weights may also be used
+to estimate the Bartlett moment functional of a weighted distribution.
+In particular, normalised kernel weights may be used to estimate
+its conditional counterpart. Such an estimate does not, in general,
+constitute a valid Bartlett correction for a weighted empirical
+likelihood ratio statistic.
 }
 \examples{
 set.seed(1)
@@ -69,6 +87,7 @@ n <- 100
 g <- cbind(rchisq(n, 4)-4, rchisq(n, 3)-3, rchisq(n, 6)-6, rnorm(n))
 bartlettFactor(g)  # Bias-adjusted, centred
 bartlettFactor(g, centre = FALSE)  # The true average was used in g
+bartlettFactor(g, weights = rep(1:10, 10))  # Observation weights / counts
 }
 \references{
 \insertAllCited{}

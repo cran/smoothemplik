@@ -16,14 +16,14 @@
 #' \eqn{\phi(X)(x_i^2 - \sigma^2_i)/\sigma_i^4}{\phi(X)(x_i^2 - \sigma^2_i)/\sigma_i^4}.
 #'
 #' @param x A numeric vector without non-finite values.
-#' @param kernel A string character: \code{"gaussian"}, \code{"uniform"},
-#'   \code{"triangular"}, \code{"epanechnikov"}, or  \code{"quartic"}.
+#' @param kernel A string character: `"gaussian"`, `"uniform"`,
+#'   `"triangular"`, `"epanechnikov"`, or  `"quartic"`.
 #' @param na.rm Logical: should missing values be removed? Setting it to TRUE
 #'   may cause issues because variable-wise removal of NAs may return a
 #'   bandwidth that is inappropriate for the final data set for which it is
 #'   suggested.
 #' @param robust Logical: safeguard against extreme observations? If TRUE, uses
-#'   \code{min(sd(x), IQR(x)/1.34)} to estimate the spread.
+#'   `min(sd(x), IQR(x)/1.34)` to estimate the spread.
 #' @param discontinuous Logical: if the true density is discontinuous (i.e. has
 #'   jumps), then, the formula for the optimal bandwidth for density estimation changes.
 #'
@@ -33,7 +33,7 @@
 #' (i.e. a diagonal variance-covariance matrix). For details,
 #' see \insertCite{silverman1986density}{smoothemplik}.
 #'
-#' @return A numeric vector of bandwidths that are a reasonable start optimal non-parametric density estimation of \code{x}.
+#' @return A numeric vector of bandwidths that are a reasonable start optimal non-parametric density estimation of `x`.
 #'
 #' @references
 #' \insertAllCited{}
@@ -84,10 +84,10 @@ bw.rot <- function(x, kernel = c("gaussian", "uniform", "triangular", "epanechni
 #' Probability integral transform
 #'
 #' @param x A numeric vector of data points.
-#' @param xout A numeric vector. If supplied, then the transformed function at the grid points different from \code{x} takes values
+#' @param xout A numeric vector. If supplied, then the transformed function at the grid points different from `x` takes values
 #' equidistant between themselves and the ends of the interval to which they belong.
 #'
-#' @return A numeric vector of values strictly between 0 and 1 of the same length as \code{xout} (or \code{x}, if \code{xout} is \code{NULL}).
+#' @return A numeric vector of values strictly between 0 and 1 of the same length as `xout` (or `x`, if `xout` is `NULL`).
 #' @export
 #'
 #' @examples
@@ -166,34 +166,34 @@ pit <- function(x, xout = NULL) {
 #'   points used to compute the density. For kernel regression, the points corresponding to
 #'   explanatory variables.
 #' @param y Optional: a vector of dependent variable values.
-#' @param xout A vector or a matrix of data points with \code{ncol(xout) = ncol(x)}
+#' @param xout A vector or a matrix of data points with `ncol(xout) = ncol(x)`
 #'   at which the user desires to compute the weights, density, or predictions.
 #'   In other words, this is the requested evaluation grid.
-#'   If \code{NULL}, then \code{x} itself is used as the grid.
+#'   If `NULL`, then `x` itself is used as the grid.
 #' @param weights A numeric vector of observation weights (typically counts) to
-#'   perform weighted operations. If null, \code{rep(1, NROW(x))} is used. In
+#'   perform weighted operations. If null, `rep(1, NROW(x))` is used. In
 #'   all calculations, the total number of observations is assumed to be the
-#'   sum of \code{weights}.
-#' @param bw Bandwidth for the kernel: a scalar or a vector of the same length as \code{ncol(x)}.
+#'   sum of `weights`.
+#' @param bw Bandwidth for the kernel: a scalar or a vector of the same length as `ncol(x)`.
 #'   Since it is the crucial parameter in many applications, a warning is thrown if the bandwidth
-#'   is not supplied, and then, Silverman's rule of thumb (via \code{bw.row()}) is applied
-#'   to *every dimension* of \code{x}.
+#'   is not supplied, and then, Silverman's rule of thumb (via `bw.row()`) is applied
+#'   to *every dimension* of `x`.
 #' @param kernel Character describing the desired kernel type. NB: due to limited machine precision, even Gaussian has finite support.
 #' @param order An integer: 2, 4, or 6. Order-2 kernels are the standard kernels that
 #'   are positive everywhere. Orders 4 and 6 produce some negative values, which reduces bias but may hamper density estimation.
 #' @param convolution Logical: if FALSE, returns the usual kernel. If TRUE, returns
 #'   the convolution kernel that is used in density cross-validation.
 #' @param sparse Logical: TODO (ignored)
-#' @param deduplicate.x Logical: if TRUE, full duplicates in the input \code{x}
-#'   and \code{y} are counted and transformed into weights; subsetting indices
+#' @param deduplicate.x Logical: if TRUE, full duplicates in the input `x`
+#'   and `y` are counted and transformed into weights; subsetting indices
 #'   to reconstruct the duplicated data set from the unique one are also returned.
-#' @param deduplicate.xout Logical: if TRUE, full duplicates in the input \code{xout}
+#' @param deduplicate.xout Logical: if TRUE, full duplicates in the input `xout`
 #'   are counted; subsetting indices to reconstruct the duplicated data set from
 #'   the unique one are returned.
-#' @param no.dedup Logical: if TRUE, sets \code{deduplicate.x} and \code{deduplicate.xout}
+#' @param no.dedup Logical: if TRUE, sets `deduplicate.x` and `deduplicate.xout`
 #'   to FALSE (shorthand).
 #' @param PIT If TRUE, the Probability Integral Transform (PIT) is applied to all columns
-#'   of \code{x} via \code{ecdf} in order to map all values into the [0, 1] range. May
+#'   of `x` via `ecdf` in order to map all values into the \[0, 1\] range. May
 #'   be an integer vector of indices of columns to which the PIT should be applied.
 #'
 #' @description
@@ -350,8 +350,8 @@ prepareKernel <- function(x,
 #' @inheritParams prepareKernel
 #' @param sparse Logical: TODO (should be ignored?)
 #'
-#' Note that if \code{pit = TRUE}, then the kernel-based weights become nearest-neighbour weights (i.e. not much different from the ones used
-#' internally in the built-in \code{loess} function) since the distances now depend on the ordering of data, not the values per se.
+#' Note that if `pit = TRUE`, then the kernel-based weights become nearest-neighbour weights (i.e. not much different from the ones used
+#' internally in the built-in `loess` function) since the distances now depend on the ordering of data, not the values per se.
 #'
 #' Technical remark: if the kernel is Gaussian, then, the ratio of the tail density
 #' to the maximum value (at 0) is less than mach.eps/2 when abs(x) > 2*sqrt(106*log(2)) ~ 8.572.
@@ -423,9 +423,9 @@ checkDupStat <- function(ds, thresh = 0.1) {
 #' @inheritParams kernelWeights
 #' @inheritParams prepareKernel
 #' @param chunks Integer: the number of chunks to split the task into (limits
-#'   RAM usage but increases overhead). \code{0} = auto-select (making sure that
+#'   RAM usage but increases overhead). `0` = auto-select (making sure that
 #'   no matrix has more than 2^27 elements).
-#' @param return.grid Logical: if \code{TRUE}, returns \code{xout} and appends the estimated density as the last column.
+#' @param return.grid Logical: if `TRUE`, returns `xout` and appends the estimated density as the last column.
 #'
 #' The number of chunks for kernel density and regression estimation is chosen
 #' in such a manner that the number of elements in the internal weight matrix
@@ -433,27 +433,26 @@ checkDupStat <- function(ds, thresh = 0.1) {
 #' RAM use (64 bits = 8 bytes per element) at 1 GB. Larger matrices are processed
 #' in parallel in chunks of size at most \eqn{2^{26} = 6.7\cdot 10^7}{2^{26} = 6.7e+7}
 #' elements. The number of threads is 4 by default, which can be changed by
-#' \code{RcppParallel::setThreadOptions(numThreads = 8)} or something similar.
+#' `RcppParallel::setThreadOptions(numThreads = 8)` or something similar.
 #'
-#' @return A vector of density estimates evaluated at the grid points or, if \code{return.grid}, a matrix with the density in the last column.
+#' @return A vector of density estimates evaluated at the grid points or, if `return.grid`, a matrix with the density in the last column.
 #' @export
 #'
 #' @examples
 #' set.seed(1)
-#' x <- sort(rt(10000, df = 5)) # Observed values
+#' x <- sort(rt(1000, df = 5)) # Observed values
 #' g <- seq(-6, 6, 0.05) # Grid for evaluation
 #' d2 <- kernelDensity(x, g, bw = 0.3, kernel = "epanechnikov", no.dedup = TRUE)
 #' d4 <- kernelDensity(x, g, bw = 0.4, kernel = "quartic", order = 4, no.dedup = TRUE)
 #' plot(g, d2, ylim = range(0, d2, d4), type = "l"); lines(g, d4, col = 2)
 #'
-#' # De-duplication facilities for faster operations
-#' set.seed(1)  # Creating a data set with many duplicates
-#' n.uniq <- 1000
-#' n <- 4000
-#' inds <- ceiling(runif(n, 0, n.uniq))
-#' x.uniq <- matrix(rnorm(n.uniq*10), ncol = 10)
-#' x <- x.uniq[inds, ]
-#' xout <- x.uniq[ceiling(runif(n.uniq*3, 0, n.uniq)), ]
+#' # Compare the same density estimate with and without de-duplication.
+#' set.seed(1)
+#' n.uniq <- 450L
+#' n <- 4L * n.uniq
+#' x.uniq <- matrix(rnorm(n.uniq * 10L), ncol = 10L)
+#' x <- x.uniq[sample.int(n.uniq, n, replace = TRUE), ]
+#' xout <- x.uniq[sample.int(n.uniq, 3L * n.uniq, replace = TRUE), ]
 #' w <- runif(n)
 #' data.table::setDTthreads(1) # For measuring the pure gains and overhead
 #' RcppParallel::setThreadOptions(numThreads = 1)
@@ -461,12 +460,8 @@ checkDupStat <- function(ds, thresh = 0.1) {
 #' kd2 <- kernelDensity(x, xout, w, bw = 0.5, no.dedup = TRUE)
 #' stat1 <- attr(kd1, "duplicate.stats")
 #' stat2 <- attr(kd2, "duplicate.stats")
-#' print(stat1[3:5]) # De-duplication time -- worth it
-#' print(stat2[3:5]) # Without de-duplication, slower
-#' unname(prod((1 - stat1[1:2])) / (stat1[5] / stat2[5])) # > 1 = better time
-#' # savings than expected, < 1 = worse time savings than expected
+#' rbind(deduplicated = stat1[3:5], raw = stat2[3:5])
 #' all.equal(as.numeric(kd1), as.numeric(kd2))
-#' max(abs(kd1 - kd2)) # Should be around machine epsilon or less
 kernelDensity <- function(x,
                           xout = NULL,
                           weights = NULL,
@@ -503,32 +498,32 @@ kernelDensity <- function(x,
 #'
 #' @inheritParams kernelDensity
 #' @param y A numeric vector of dependent variable values.
-#' @param LOO Logical: If \code{TRUE}, the leave-one-out estimator is returned.
+#' @param LOO Logical: If `TRUE`, the leave-one-out estimator is returned.
 #' @param degree Integer: 0 for locally constant estimator (Nadaraya--Watson), 1 for
 #'   locally linear (Cleveland's LOESS), 2 for locally quadratic (use with care, less stable, requires larger bandwidths)
-#' @param trim Trimming function for small weights to speed up locally weighted regression (if \code{degree} is 1 or 2).
-#' @param robust.iterations The number of robustifying iterations (due to Cleveland, 1979). If greater than 0, \code{xout} is ignored.
+#' @param trim Trimming function for small weights to speed up locally weighted regression (if `degree` is 1 or 2).
+#' @param robust.iterations The number of robustifying iterations (due to Cleveland, 1979). If greater than 0, `xout` is ignored.
 #' @param robust Character: "huber" for Huber's local regression weights, "bisquare" for more robust bi-square ones
-#' @param return.grid If \code{TRUE}, prepends \code{xout} to the return results.
+#' @param return.grid If `TRUE`, prepends `xout` to the return results.
 #'
 #' Standardisation is recommended for the purposes of numerical stability (sometimes
-#'   \code{lm()} might choke when the dependent variable takes very large absolute
+#'   `lm()` might choke when the dependent variable takes very large absolute
 #'   values and its square is used).
 #'
 #' The robust iterations are carried out, if requested, according to @cleveland1979robust.
 #' Huber weights are never zero; bisquare weights create a more robust re-descending
 #' estimator.
 #'
-#' Note: if \code{x} and \code{xout} are different but robust iterations were requested,
+#' Note: if `x` and `xout` are different but robust iterations were requested,
 #'   the robustification can take longer. TODO: do not estimate on (x, grid),
 #'   do the calculation with K.full straight away.
 #'
-#' Note: if \code{LOO} is used, it makes sense to de-duplicate observations first.
+#' Note: if `LOO` is used, it makes sense to de-duplicate observations first.
 #'   By default, this behaviour is not enforced in this function, but when it is
 #'   called in cross-validation routines, the de-duplication is forced. It makes
 #'   no sense to zero out once observation out of many repeated.
 #'
-#' @return A vector of predicted values or, if \code{return.grid} is \code{TRUE},
+#' @return A vector of predicted values or, if `return.grid` is `TRUE`,
 #'   a matrix with the predicted values in the last column.
 #' @export
 #'
@@ -717,7 +712,7 @@ kernelSmooth <- function(x, y, xout = NULL, weights = NULL,
   if (any(is.nan(result)))
     warning(paste0("Some smoothed values are NaN, which happens (among other reasons) when ",
                    "the sum of smoothing weights is exactly zero (bandwidth ",
-                   paste0(sprintf("%1.2f", arg$bw), collapse = "; "), " -- try increasing it) ",
+                   paste0(unique(sprintf("%1.2f", arg$bw)), collapse = "; "), " -- try increasing it) ",
                    "or when there are NA's in the input 'x' data (address the missing values)."))
   if ((!any(is.nan(result))) && any(!is.finite(result)))
     warning(paste0("Some smoothed values are NA or Inf, which is really strange. ",
@@ -736,9 +731,9 @@ kernelSmooth <- function(x, y, xout = NULL, weights = NULL,
 #'   Non-integer values are fine because the data are split into bins defined by interactions of these variables.
 #' @param y Optional: a vector of dependent variable values.
 #' @param compact Logical: return unique values instead of full data with repeated observations?
-#' @param fun A function that computes a statistic of \code{y} inside every category defined by \code{x}.
+#' @param fun A function that computes a statistic of `y` inside every category defined by `x`.
 #'
-#' @return A list with \code{x}, density estimator (\code{fhat}) and, if \code{y} was provided, regression estimate.
+#' @return A list with `x`, density estimator (`fhat`) and, if `y` was provided, regression estimate.
 #' @export
 #'
 #' @examples
@@ -783,7 +778,7 @@ kernelDiscreteDensitySmooth <- function(x,
       return(list(x = x, y = muhat, fhat = fhat))
     }
   } else {
-    if (compact) return(x = xvals, fhat = fhat) else return(x = x, fhat = fhat)
+    if (compact) return(list(x = xvals, fhat = fhat)) else return(list(x = x, fhat = fhat))
   }
 }
 
@@ -792,17 +787,17 @@ kernelDiscreteDensitySmooth <- function(x,
 #' @inheritParams kernelDensity
 #' @param by A variable containing unique identifiers of discrete categories.
 #' @param byout A variable containing unique identifiers of discrete categories
-#'   for the output grid (same points as \code{xout})
-#' @param parallel Logical: if \code{TRUE}, parallelises the calculation over
-#'   the unique values of \code{by}. At this moment, supports only
-#'   \code{parallel::mclapply} (therefore, will not work on Windows).
+#'   for the output grid (same points as `xout`)
+#' @param parallel Logical: if `TRUE`, parallelises the calculation over
+#'   the unique values of `by`. At this moment, supports only
+#'   `parallel::mclapply` (therefore, will not work on Windows).
 #' @param cores Integer: the number of CPU cores to use. High core count = high RAM usage.
 #'   If the number of unique values of 'by' is less than the number of cores requested,
-#'   then, only \code{length(unique(by))} cores are used.
-#' @param preschedule Logical: passed as \code{mc.preschedule} to \code{mclapply}.
-#' @param ... Passed to \code{kernelDensity}.
+#'   then, only `length(unique(by))` cores are used.
+#' @param preschedule Logical: passed as `mc.preschedule` to `mclapply`.
+#' @param ... Passed to `kernelDensity`.
 #'
-#' @return A numeric vector of the density estimate of the same length as \code{nrow(xout)}.
+#' @return A numeric vector of the density estimate of the same length as `nrow(xout)`.
 #' @export
 #'
 #' @examples
@@ -832,63 +827,54 @@ kernelMixedDensity <- function(x, by, xout = NULL, byout = NULL, weights = NULL,
 #'
 #' @inheritParams kernelSmooth
 #' @inheritParams kernelMixedDensity
-#' @param ... Passed to \code{kernelSmooth} (usually \code{bw}, \code{gaussian} for both; \code{degree} and \code{robust.iterations} for "smooth"),
+#' @param ... Passed to `kernelSmooth` (usually `bw`, `gaussian` for both; `degree` and `robust.iterations` for "smooth"),
 #'
-#' @return A numeric vector of the kernel estimate of the same length as \code{nrow(xout)}.
+#' @return A numeric vector of the kernel estimate of the same length as `nrow(xout)`.
 #' @export
 #'
 #' @examples
 #' set.seed(1)
-#' n <- 1000
+#' n <- 400L
 #' z1 <- rbinom(n, 1, 0.5)
 #' z2 <- rbinom(n, 1, 0.5)
 #' x <- rnorm(n)
 #' u <- rnorm(n)
 #' y <- 1 + x^2 + z1 + 2*z2 + z1*z2 + u
 #' by <- as.integer(interaction(list(z1, z2)))
-#' out <- expand.grid(x = seq(-4, 4, 0.25), by = 1:4)
+#' out <- expand.grid(x = seq(-2.5, 2.5, 0.25), by = 1:4)
 #' yhat <- kernelMixedSmooth(x = x, y = y, by = by, bw = 1, degree = 1,
 #'                           xout = out$x, byout = out$by)
 #' plot(x, y)
 #' for (i in 1:4) lines(out$x[out$by == i], yhat[out$by == i], col = i+1, lwd = 2)
 #' legend("top", c("00", "10", "01", "11"), col = 2:5, lwd  = 2)
 #'
-#' # The function works faster if there are duplicated values of the
-#' # conditioning variables in the prediction grid and there are many
-#' # observations; this is illustrated by the following example
-#' # without a custom grid
-#' # In this example, ignore the fact that the conditioning variable is rounded
-#' # and therefore contains measurement error (ruining consistency)
-#' x  <- rnorm(10000)
-#' xout <- rnorm(5000)
+#' # Rounding creates duplicate predictor values in the sample and prediction
+#' # grid. Compare computation times and check that de-duplication preserves the fit.
+#' set.seed(1)
+#' n <- 1000L
+#' n.out <- 500L
+#' x <- rnorm(n)
+#' xout <- rnorm(n.out)
 #' xr <- round(x)
 #' xrout <- round(xout)
-#' w <- runif(10000, 1, 3)
-#' y  <- 1 + x^2 + rnorm(10000)
-#' by <- rep(1:4, each = 2500)
-#' byout <- rep(1:4, each = 1250)
-#' system.time(kernelMixedSmooth(x = x, y = y, by = by, weights = w,
-#'                               xout = xout, byout = byout, bw = 1))
-#' #  user  system elapsed
-#' # 0.144   0.000   0.144
+#' w <- runif(n, 1, 3)
+#' y <- 1 + x^2 + rnorm(n)
+#' by <- rep(1:4, each = n / 4L)
+#' byout <- rep(1:4, each = n.out / 4L)
 #' system.time(km1 <- kernelMixedSmooth(x = xr, y = y, by = by, weights = w,
-#'                                      xout = xrout, byout = byout, bw = 1))
-#' #  user  system elapsed
-#' # 0.021   0.000   0.022
+#'                      xout = xrout, byout = byout, bw = 1), gcFirst = FALSE)
 #' system.time(km2 <- kernelMixedSmooth(x = xr, y = y, by = by, weights = w,
-#'                      xout = xrout, byout = byout, bw = 1, no.dedup = TRUE))
-#' #  user  system elapsed
-#' # 0.138   0.001   0.137
+#'                      xout = xrout, byout = byout, bw = 1, no.dedup = TRUE), gcFirst = FALSE)
 #' all.equal(km1, km2)
 #'
-#' # Parallel capabilities shine in large data sets
+#' # Compare one and two workers on the same prediction grid.
 #' if (.Platform$OS.type != "windows") {
-#' # A function to carry out the same estimation in multiple cores
-#' pFun <- function(n) kernelMixedSmooth(x = rep(x, 2), y = rep(y, 2),
-#'          weights = rep(w, 2), by = rep(by, 2),
-#'          bw = 1, degree = 0, parallel = TRUE, cores = n)
-#' system.time(pFun(1))  # 0.6--0.7 s
-#' system.time(pFun(2))  # 0.4--0.5 s
+#'   pFun <- function(cores) kernelMixedSmooth(x = x, y = y, by = by, weights = w, xout = xout,
+#'     byout = byout, bw = 1, degree = 0, no.dedup = TRUE, parallel = TRUE, cores = cores)
+#'   one <- system.time(serial <- pFun(1L), gcFirst = FALSE)
+#'   two <- system.time(parallel.fit <- pFun(2L), gcFirst = FALSE)
+#'   print(rbind(one, two))
+#'   all.equal(serial, parallel.fit)
 #' }
 kernelMixedSmooth <- function(x, y, by, xout = NULL, byout = NULL, weights = NULL, parallel = FALSE, cores = 1, preschedule = TRUE, ...) {
   .kernelMixed(x = x, y = y, by = by, xout = xout, byout = byout, weights = weights, type = "smooth", parallel = parallel, cores = cores, preschedule = preschedule, ...)
@@ -963,8 +949,8 @@ kernelMixedSmooth <- function(x, y, by, xout = NULL, byout = NULL, weights = NUL
 #'
 #' @inheritParams kernelDensity
 #' @inheritParams kernelWeights
-#' @param bw Candidate bandwidth values: scalar, vector, or a matrix (with columns corresponding to columns of \code{x}).
-#' @param same Logical: use the same bandwidth for all columns of \code{x}?
+#' @param bw Candidate bandwidth values: scalar, vector, or a matrix (with columns corresponding to columns of `x`).
+#' @param same Logical: use the same bandwidth for all columns of `x`?
 #'
 #' Note: since DCV requires computing the leave-one-out estimator,
 #'   repeated observations are combined first; the de-duplication is therefore
@@ -972,7 +958,7 @@ kernelMixedSmooth <- function(x, y, by, xout = NULL, byout = NULL, weights = NUL
 #'   skipped is passing de-duplicated data sets from outside (e.g. inside
 #'   optimisers).
 #'
-#' @return A numeric vector of the same length as \code{bw} or \code{nrow(bw)}.
+#' @return A numeric vector of the same length as `bw` or `nrow(bw)`.
 #'
 #' @export
 #' @examples
@@ -1008,19 +994,19 @@ DCV <- function(x, bw, weights = NULL, same = FALSE, kernel = "gaussian", order 
     # No PIT here because arg$x is already transformed
     # Term 1: int ^f(x)^2 dx
     KK <- kernelWeights(x = arg$x, bw = b, kernel = arg$kernel, order = arg$order, convolution = TRUE, no.dedup = TRUE)
-    KK <- sweep(KK, 2, arg$weights, "*")
     pb <- prod(b)
-    term1 <- sum(KK) / (n^2 * pb)
+    term1 <- sum(arg$weights * (KK %*% arg$weights)) / (n^2 * pb)  # int fhat^2 = sum_ij w_i w_j (K*K)_ij / (n^2 prod(b))
     # Computing the LOO estimator efficiently:
     # fhat_i(X[i]) = 1 / (n-1) / prod(b) sum_{j != i} K(X[j] - X[i], b)
     # (n-1) fhat_i(X[i]) = 1 / prod(b) [-K(0) + sum_{j} K(X[j] - X[i], b)]
     # (n-1) fhat_i(X[i]) = n fhat(X[i]) - K(0) / prod(b)
     # fhat_i(X[i]) = n/(n-1) fhat(X[i]) - K(0) / prod(b) / (n-1)
-    # n-1 gets replaced with n - w[i] in case of weights
+    # Weights are counts and n = sum(w): one observation is left out, and each of the w[i]
+    # copies of X[i] has the same LOO value, so the mean over all n observations is weighted by w
     K0   <- as.numeric(kernelWeights(x = matrix(0, ncol = length(b)), bw = b, kernel = arg$kernel, order = arg$order, no.dedup = TRUE))
     fhat <- kernelDensity(x = arg$x, weights = arg$weights, bw = b, kernel = arg$kernel, order = arg$order, chunks = chunks, no.dedup = TRUE)
-    fhat.LOO <- (n*fhat - K0/pb) / (n - arg$weights)
-    term2 <- -2 * mean(fhat.LOO)
+    fhat.LOO <- (n*fhat - K0/pb) / (n - 1)
+    term2 <- -2 * sum(arg$weights * fhat.LOO) / n
     return(term1 + term2)
   }
   CV.values <- vapply(bw, CV, FUN.VALUE = numeric(1))
@@ -1031,8 +1017,8 @@ DCV <- function(x, bw, weights = NULL, same = FALSE, kernel = "gaussian", order 
 #' Least-squares cross-validation function for the Nadaraya-Watson estimator
 #'
 #' @inheritParams kernelSmooth
-#' @param bw Candidate bandwidth values: scalar, vector, or a matrix (with columns corresponding to columns of \code{x}).
-#' @param same Logical: use the same bandwidth for all columns of \code{x}?
+#' @param bw Candidate bandwidth values: scalar, vector, or a matrix (with columns corresponding to columns of `x`).
+#' @param same Logical: use the same bandwidth for all columns of `x`?
 #' @param cores Integer: the number of CPU cores to use. High core count = high RAM usage.
 #'
 #' Note: since LSCV requires zeroing out the diagonals of the weight matrix,
@@ -1041,7 +1027,7 @@ DCV <- function(x, bw, weights = NULL, same = FALSE, kernel = "gaussian", order 
 #'   skipped is passing de-duplicated data sets from outside (e.g. inside
 #'   optimisers).
 #'
-#' @return A numeric vector of the same length as \code{bw} or \code{nrow(bw)}.
+#' @return A numeric vector of the same length as `bw` or `nrow(bw)`.
 #' @export
 #'
 #' @examples
@@ -1109,26 +1095,26 @@ LSCV <- function(x, y, bw, weights = NULL, same = FALSE, degree = 0, kernel = "g
 #' Finds the optimal bandwidth by minimising the density cross-valication or least-squares criteria.
 #' Remember that since usually, the CV function is highly non-linear, the return value should be taken with a grain of salt.
 #' With non-smooth kernels (such as uniform), it will oftern return the local minimum after starting from a reasonable value.
-#' The user might want to standardise the input matrix \code{x} by column (divide by some estimator of scale, like \code{sd}
-#' or \code{IQR}) and examine the behaviour of the CV criterion as a function of unique bandwidth (\code{same} argument).
+#' The user might want to standardise the input matrix `x` by column (divide by some estimator of scale, like `sd`
+#' or `IQR`) and examine the behaviour of the CV criterion as a function of unique bandwidth (`same` argument).
 #' If it seems that the optimum is unique, then they may proceed by multiplying the bandwidth by the scale measure,
 #' and start the search for the optimal bandwidth in multiple dimensions.
 #'
-#' If \code{y} is NULL and only \code{x} is supplied, returns the density-cross-validated bandwidth (DCV).
-#' If \code{y} is supplied, then, returns the least-squares-cross-validated bandwidth (LSCV).
+#' If `y` is NULL and only `x` is supplied, returns the density-cross-validated bandwidth (DCV).
+#' If `y` is supplied, then, returns the least-squares-cross-validated bandwidth (LSCV).
 #'
 #' @inheritParams kernelDensity
 #' @inheritParams kernelSmooth
 #' @inheritParams kernelWeights
 #' @inheritParams prepareKernel
 #' @param y A numeric vector of responses (dependent variable) if the user wants least-squares cross-validation.
-#' @param robust.iterations Passed to \code{kernelSmooth} if \code{y} is not \code{NULL} (for least-squares CV).
-#' @param degree Passed to \code{kernelSmooth} if \code{y} is not \code{NULL} (for least-squares CV).
+#' @param robust.iterations Passed to `kernelSmooth` if `y` is not `NULL` (for least-squares CV).
+#' @param degree Passed to `kernelSmooth` if `y` is not `NULL` (for least-squares CV).
 #' @param start.bw Numeric vector: initial value for bandwidth search.
-#' @param same Logical: use the same bandwidth for all columns of \code{x}?
+#' @param same Logical: use the same bandwidth for all columns of `x`?
 #' @param tol Relative tolerance used by the optimiser as the stopping criterion.
 #' @param try.grid Logical: if true, 10 different bandwidths around the rule-of-thumb
-#'   one are tried with multiplier \code{1.2^(-3:6)}
+#'   one are tried with multiplier `1.2^(-3:6)`
 #' @param ndeps Numerical-difference epsilon. Puts a lower bound on the result: the estimated optimal bw
 #'   cannot be less than this value.
 #' @param verbose Logical: print out the optimiser return code for diagnostics?
@@ -1182,8 +1168,11 @@ bw.CV <- function(x, y = NULL, weights = NULL,
   f.to.min <- function(b) {
     if (verbose) print(b)
     if (isTRUE(any(b <= ndeps))) return(Inf)
-    ret <- if (CV == "DCV") do.call(DCV, c(arg.list, list(b = b))) else do.call(LSCV, c(arg.list, list(b = b)))
-    return(ret)
+    # A bandwidth so small that some point has no neighbours makes the criterion Inf, which the
+    # optimiser treats as a failed step; the NaN warning from the smoother is then redundant
+    withCallingHandlers(
+      if (CV == "DCV") do.call(DCV, c(arg.list, list(b = b))) else do.call(LSCV, c(arg.list, list(b = b))),
+      warning = function(w) if (grepl("smoothed values are NaN", conditionMessage(w), fixed = TRUE)) invokeRestart("muffleWarning"))
   }
 
   if (is.null(start.bw)) start.bw <- bw.rot(arg$x, kernel = arg$kernel, na.rm = TRUE) * 1.5
@@ -1254,7 +1243,7 @@ bw.CV <- function(x, y = NULL, weights = NULL,
 #'   *k*-th-order kernels have all moments from 1 to (k-1) equal to zero, which is
 #'   achieved by having some negative values.
 #' \eqn{\int_{-\infty}^{+\infty} x^2 k(x) = \sigma^2_k = 1}.
-#' This is useful because in this case, the constant \code{k_2} in formulæ 3.12 and 3.21
+#' This is useful because in this case, the constant `k_2` in formulæ 3.12 and 3.21
 #' from \insertCite{silverman1986density;textual}{smoothemplik} is equal to 1.
 #' @param convolution Logical: return the convolution kernel? (Useful for density cross-validation.)
 #'

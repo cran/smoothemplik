@@ -1,15 +1,16 @@
 Package: smoothemplik
 Type: Package
-Title: Smoothed Empirical Likelihood
-Version: 0.0.18
+Title: Smoothed Generalised Empirical Likelihood
+Version: 0.1.0
 Authors@R: person(given=c("Andreï", "Victorovitch"), family="Kostyrka",
         role=c("aut", "cre"), email="andrei.kostyrka@gmail.com")
 Maintainer: Andreï Victorovitch Kostyrka <andrei.kostyrka@gmail.com>
-Description: Empirical likelihood methods for asymptotically efficient
+Description: Generalised Empirical Likelihood methods for asymptotically efficient
     estimation of models based on conditional or unconditional moment
-    restrictions; see Kitamura, Tripathi & Ahn (2004)
-    <doi:10.1111/j.1468-0262.2004.00550.x> and Owen (2013)
-    <doi:10.1002/cjs.11183>.
+    restrictions; see
+    Kitamura, Tripathi & Ahn (2004) <doi:10.1111/j.1468-0262.2004.00550.x>,
+    Smith (2007) <doi:10.1016/j.jeconom.2006.05.004>,
+    and Owen (2013) <doi:10.1002/cjs.11183>.
     Kernel-based non-parametric methods for density/regression estimation and
     numerical routines for empirical likelihood maximisation are implemented in
     'Rcpp' for speed.
@@ -26,8 +27,9 @@ LinkingTo: Rcpp, RcppArmadillo, RcppParallel
 SystemRequirements: GNU make
 VignetteBuilder: knitr
 Config/testthat/edition: 3
-Config/roxygen2/version: 8.0.0
-Packaged: 2026-09-20 05:33:37 UTC; fifis
+Config/roxygen2/version: 8.1.2
+Config/roxygen2/markdown: TRUE
+Packaged: 2026-12-19 22:14:22 UTC; fifis
 Author: Andreï Victorovitch Kostyrka [aut, cre]
 Repository: CRAN
-Date/Publication: 2026-09-20 18:30:17 UTC
+Date/Publication: 2026-12-19 23:30:02 UTC
